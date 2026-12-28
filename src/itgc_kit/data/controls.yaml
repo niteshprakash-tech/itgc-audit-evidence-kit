@@ -1,0 +1,114 @@
+# ITGC control catalogue.
+# Each control names the check that produces its evidence and the thresholds
+# that check uses. Thresholds live here, not in code, so an auditor can change
+# a policy value (say, 90 -> 60 dormant days) without touching Python.
+
+audit_period:
+  start: 2026-01-01
+  end: 2026-12-31
+
+controls:
+  - id: UAR-01
+    area: User access
+    title: Dormant application accounts
+    objective: Active accounts with no successful login for the dormancy period are identified and disabled.
+    source: database
+    check: db_dormant_accounts
+    thresholds:
+      dormant_days: 90
+
+  - id: UAR-02
+    area: User access
+    title: Privileged application access
+    objective: Privileged roles are held only by named individuals and are reviewed.
+    source: database
+    check: db_privileged_accounts
+    thresholds: {}
+
+  - id: UAR-03
+    area: User access
+    title: Shared and generic accounts
+    objective: Generic accounts are not used for interactive work; any that exist are justified.
+    source: database
+    check: db_generic_accounts
+    thresholds:
+      name_patterns: [admin, test, temp, guest, shared]
+
+  - id: HOST-01
+    area: User access
+    title: Stale Linux accounts
+    objective: Interactive Linux accounts whose password has not changed within the limit are reviewed.
+    source: host
+    check: host_stale_accounts
+    thresholds:
+      stale_days: 180
+
+  - id: HOST-02
+    area: User access
+    title: UID 0 accounts
+    objective: Only root has UID 0.
+    source: host
+    check: host_uid0_accounts
+    thresholds: {}
+
+  - id: HOST-03
+    area: User access
+    title: sudo privileges
+    objective: sudo rights are granted to named users or admin groups only; NOPASSWD ALL is not used.
+    source: host
+    check: host_sudo_accounts
+    thresholds: {}
+
+  - id: PWD-01
+    area: Password policy
+    title: Application password profile
+    objective: Application password settings meet the bank baseline.
+    source: database
+    check: db_password_policy
+    thresholds:
+      min_length: {op: ">=", value: 8}
+      max_age_days: {op: "<=", value: 90}
+      history_count: {op: ">=", value: 5}
+      lockout_attempts: {op: "<=", value: 5}
+      complexity_required: {op: "==", value: "Y"}
+
+  - id: PWD-02
+    area: Password policy
+    title: Linux password settings (login.defs)
+    objective: Operating-system password ageing and length meet the baseline.
+    source: host
+    check: host_password_policy
+    thresholds:
+      PASS_MAX_DAYS: {op: "<=", value: 90}
+      PASS_MIN_DAYS: {op: ">=", value: 1}
+      PASS_MIN_LEN: {op: ">=", value: 8}
+      PASS_WARN_AGE: {op: ">=", value: 7}
+
+  - id: CHG-01
+    area: Change management
+    title: Changes have an approved ticket
+    objective: Every production change in the audit period is linked to an approved change request.
+    source: database
+    check: changes_without_approval
+    thresholds: {}
+
+  - id: CHG-02
+    area: Change management
+    title: No self-approved changes
+    objective: The person who makes a change does not approve it.
+    source: database
+    check: changes_self_approved
+    thresholds: {}
+
+  - id: SOD-01
+    area: Segregation of duties
+    title: Conflicting role combinations
+    objective: No user holds two roles that the conflict matrix says must be separated.
+    source: database
+    check: sod_conflicts
+    thresholds:
+      conflicts:
+        - [MAKER, CHECKER]
+        - [DEVELOPER, CHANGE_APPROVER]
+        - [USER_ADMIN, CHECKER]
+        - [DBA, DEVELOPER]
