@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "itgc-audit-evidence-kit"
+version = "0.1.0"
+description = "Gather IT general-controls evidence from a database and a Linux host"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Nitesh Prakash"}]
+dependencies = ["openpyxl>=3.1", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
