@@ -6,7 +6,7 @@ Target completion: 2026-12-31
 - [x] Control catalogue (YAML) with control IDs, objectives and thresholds; loader with validation
 - [x] User-access review: dormant, privileged and shared/generic accounts from the database (with tests)
 - [x] Linux host collector: parse passwd/shadow/group/sudoers; dormant, UID 0 and sudo accounts (with tests)
-- [ ] Password-policy check: database profile and login.defs against the baseline, pass/fail per setting (with tests)
+- [x] Password-policy check: database profile and login.defs against the baseline, pass/fail per setting (with tests)
 - [ ] Change-log extract for the audit period; changes without an approved ticket or made by the approver (with tests)
 - [ ] Segregation-of-duties conflicts from a conflict matrix (with tests)
 - [x] GitHub Actions CI running pytest
