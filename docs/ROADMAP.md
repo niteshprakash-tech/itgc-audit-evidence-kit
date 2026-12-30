@@ -11,4 +11,6 @@ Target completion: 2026-12-31
 - [x] Segregation-of-duties conflicts from a conflict matrix (with tests)
 - [x] GitHub Actions CI running pytest
 - [x] Evidence workbook writer: CSV per test, XLSX with a control-to-evidence map sheet; `itgc-kit collect` CLI
-- [ ] README: summary, quick start, sample output, layout, tests, why I built it
+- [x] README: summary, quick start, sample output, layout, tests, why I built it
+
+Status: complete
