@@ -11,6 +11,9 @@ license = {text = "MIT"}
 authors = [{name = "Nitesh Prakash"}]
 dependencies = ["openpyxl>=3.1", "PyYAML>=6.0"]
 
+[project.scripts]
+itgc-kit = "itgc_kit.cli:main"
+
 [project.optional-dependencies]
 test = ["pytest>=7"]
 

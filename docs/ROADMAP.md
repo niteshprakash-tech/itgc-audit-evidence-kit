@@ -10,5 +10,5 @@ Target completion: 2026-12-31
 - [x] Change-log extract for the audit period; changes without an approved ticket or made by the approver (with tests)
 - [x] Segregation-of-duties conflicts from a conflict matrix (with tests)
 - [x] GitHub Actions CI running pytest
-- [ ] Evidence workbook writer: CSV per test, XLSX with a control-to-evidence map sheet; `itgc-kit collect` CLI
+- [x] Evidence workbook writer: CSV per test, XLSX with a control-to-evidence map sheet; `itgc-kit collect` CLI
 - [ ] README: summary, quick start, sample output, layout, tests, why I built it
